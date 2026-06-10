@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ShoppingBag, Instagram, Facebook, MapPin, Phone, Menu, UserRound } from 'lucide-react';
+import { ShoppingBag, Instagram, Facebook, MapPin, Phone, UserRound } from 'lucide-react';
 import { Logo } from './Logo';
+import { MobilePublicNav } from './MobilePublicNav';
 import { getBusinessSettings } from '@/lib/publicSettings';
 import { getSessionAccessType } from '@/lib/accessControl';
 
@@ -55,7 +56,7 @@ export async function PublicHeader() {
           <Link href={accountHref} className="btn btn-outline whitespace-nowrap px-4 py-3"><UserRound size={16} />{accountLabel}</Link>
           <Link href="/take-away#pedido" className="btn btn-outline whitespace-nowrap px-4 py-3"><ShoppingBag size={16} />Pedir Take Away</Link>
         </div>
-        <button className="ml-auto rounded border border-ink/15 p-3 lg:hidden" aria-label="Abrir menú"><Menu /></button>
+       <MobilePublicNav accountLabel={accountLabel} accountHref={accountHref} />
       </div>
     </header>
   );
